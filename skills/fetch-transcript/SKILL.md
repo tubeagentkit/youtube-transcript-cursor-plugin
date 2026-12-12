@@ -123,6 +123,7 @@ Every error is JSON with a stable `code` you can branch on:
 | 404 | `JOB_NOT_FOUND` | No AI transcript job with this id for this account |
 | 422 | `LIVE_STREAM` / `TOO_LONG` / `AUDIO_UNAVAILABLE` | AI transcript refused: live or upcoming stream, over 4 hours, or the audio can't be read. Not charged |
 | 429 | `RATE_LIMITED` | Too many requests for the key's plan tier - back off, don't hammer it in a retry loop |
+| 429 | `UPSTREAM_RATE_LIMITED` | Temporary capacity limit on our side, not the key's plan limit - retry with backoff (no `Retry-After` header). Not charged |
 | 429 | `TOO_MANY_JOBS` | 5 AI transcripts already in progress - wait for one to finish |
 | 502 | `AI_FAILED` | The AI transcript could not be made; credits were refunded |
 | 503 | `UPSTREAM_UNAVAILABLE` | Temporary problem reaching YouTube - retry a few times with backoff (no `Retry-After` header). Not charged. From `/transcript/jobs` it means the AI job failed and credits were refunded; start a new job later |
