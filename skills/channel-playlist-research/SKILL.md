@@ -58,7 +58,7 @@ Same base URL and auth as `fetch-transcript` (`https://getyoutubetranscript.com/
 | `GET /channel/search?channel=@mkbhd&q=iphone` (or `&continuation=`) | `channel`+`q`, or `continuation` | 1 credit/page |
 | `GET /playlist?list=<id or URL>` (or `&continuation=`) | `list` or `continuation` | 1 credit/page |
 
-See the `fetch-transcript` skill for how to obtain `YOUTUBE_TRANSCRIPT_API_KEY`, and for the shared error-code table (401/402/404/429/503).
+See the `fetch-transcript` skill for how to obtain `YOUTUBE_TRANSCRIPT_API_KEY`, and for the shared error-code table (401/402/404/429/503/504).
 
 ## Which one to reach for
 

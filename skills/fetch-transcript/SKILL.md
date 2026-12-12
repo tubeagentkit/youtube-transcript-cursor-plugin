@@ -125,7 +125,8 @@ Every error is JSON with a stable `code` you can branch on:
 | 429 | `RATE_LIMITED` | Too many requests for the key's plan tier - back off, don't hammer it in a retry loop |
 | 429 | `TOO_MANY_JOBS` | 5 AI transcripts already in progress - wait for one to finish |
 | 502 | `AI_FAILED` | The AI transcript could not be made; credits were refunded |
-| 503 | `UPSTREAM_UNAVAILABLE` / `UPSTREAM_TIMEOUT` | Transient upstream hiccup - safe to retry once after a short delay |
+| 503 | `UPSTREAM_UNAVAILABLE` | Temporary problem reaching YouTube - retry a few times with backoff (no `Retry-After` header). Not charged. From `/transcript/jobs` it means the AI job failed and credits were refunded; start a new job later |
+| 504 | `UPSTREAM_TIMEOUT` | YouTube did not answer within 25 seconds - retry a few times with backoff. Not charged |
 
 Report the real `message` field to the user rather than a generic "something went wrong" - it's written to be end-user-readable already.
 

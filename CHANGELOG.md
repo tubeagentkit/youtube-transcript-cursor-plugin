@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `fetch-transcript` error table splits 503 `UPSTREAM_UNAVAILABLE` and 504 `UPSTREAM_TIMEOUT` (YouTube did not answer within 25 s): retry with backoff, never charged; on `/transcript/jobs` a 503 means the AI job failed and credits were refunded. `search-youtube` and `channel-playlist-research` list 504 with the common codes
 - The bundled MCP server gained `get_channel_about` (exact lifetime views, video count, join date, country, links) and `get_channel_history` (daily subscribers, views and video count, from the first time anyone looked the channel up; that first lookup records today's numbers as the first point), 1 credit each. `channel-playlist-research` skill, agent and README list them
 - AI transcripts for videos without captions: `get_youtube_transcript` takes `mode` (`native` default, `auto` for captions if any otherwise an AI speech-to-text transcript, `generate` for always AI), 3 credits per minute of video, up to 4 hours. Long videos answer with a `job_id`, polled with the new `get_transcript_job` tool (free). `fetch-transcript` skill documents both and the REST equivalents (`mode`, `GET /transcript/jobs`, the new error codes); README, rule, agent and `summarize-video` cost notes updated
 - `fetch-transcript` skill documents `translate` on `get_youtube_transcript` and `GET /transcript`: a machine translation into any language code, timestamps kept aligned, same 1 credit
