@@ -27,7 +27,7 @@ If the `youtube-transcript` MCP server is connected, use whichever tool matches 
 | `list_channel_posts({ channel \| continuation })` | The channel's community posts | 1 credit/page |
 | `get_channel_banner({ channel })` | Banner (original and every crop size) and avatar | 1 credit |
 | `get_channel_about({ channel })` | Exact lifetime views and video count, subscribers, join date, country, links | 1 credit |
-| `get_channel_history({ channel, days? })` | Daily subscribers, views and video count, oldest first; empty for a channel nobody looked up before (this call starts tracking it) | 1 credit |
+| `get_channel_history({ channel, days? })` | Daily subscribers, views and video count, oldest first; for a channel nobody looked up before, this call records today's numbers as the first point and starts tracking it | 1 credit |
 | `get_related_videos({ video_url })` | The videos YouTube suggests next to a video | 1 credit |
 | `get_video_dislikes({ video_url })` | Estimated likes and dislikes (YouTube no longer publishes dislikes) | 1 credit |
 | `get_video_details({ video_url })` | Views, likes, upload date, length, tags, description and channel | 1 credit |
