@@ -34,7 +34,7 @@ curl -s "https://getyoutubetranscript.com/api/v1/search?q=<query>&type=video&cou
 
 - `q` - the search query (required for a first page).
 - `type` - `video` (default) or `channel`. Video results land in `data.video_results`, channel results in `data.channel_results` - one call returns exactly one kind.
-- `page_token` - from a previous response's `data.pagination.next_page_token`, to fetch the next page (works for both types).
+- `page_token` - from a previous response's `data.continuation_token`, to fetch the next page (works for both types).
 - `country` / `language` - optional region/language hints.
 - `limit` - optional max results for the page.
 
